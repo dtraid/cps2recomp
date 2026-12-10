@@ -1073,6 +1073,66 @@
 		<rom name="mb-q7.3m" size="524288" crc="041e49ba" sha1="3220b033a5c0cfbbe75c0c113cf2db39fb093a7e"/>
 		<rom name="mb-q8.4m" size="524288" crc="59fe702a" sha1="807178dfc6d864e49fd7aabb5c4895835cf0e85b"/>
 	</game>
+	<game name="mmatrix">
+		<description>Mars Matrix: Hyper Solid Shooting (USA 000412)</description>
+		<year>2000</year>
+		<manufacturer>Takumi (Capcom license)</manufacturer>
+		<rom name="mmxu.03" size="524288" crc="ab65b599" sha1="d4c35f5a6cf0b37a35c466f0e347a660b2e0b21b"/>
+		<rom name="mmxu.04" size="524288" crc="0135fc6c" sha1="e40c8fa51dcb300b3ee72dc7de137e0b39dea490"/>
+		<rom name="mmxu.05" size="524288" crc="f1fd2b84" sha1="d34816eff4af98009f94f5dd14097b39426e0468"/>
+		<rom name="mmx.13m" size="4194304" crc="04748718" sha1="d2e84d9dcc779c08469d815ccd709f30705954b8"/>
+		<rom name="mmx.15m" size="4194304" crc="38074f44" sha1="2002c4862c156b314bc4f3372b713c48e0667ec3"/>
+		<rom name="mmx.17m" size="4194304" crc="e4635e35" sha1="48ef7a82df83b981ddd6138c241ca129ab770e8e"/>
+		<rom name="mmx.19m" size="4194304" crc="4400a3f2" sha1="d0aa805ccbb153896e5983da1c398d1df4f40371"/>
+		<rom name="mmx.14m" size="4194304" crc="d52bf491" sha1="2398895cfdcf86fc485472e33df2cc446539e977"/>
+		<rom name="mmx.16m" size="4194304" crc="23f70780" sha1="691ee8964815b0ce54704e7feb59ca79b634f26d"/>
+		<rom name="mmx.18m" size="4194304" crc="2562c9d5" sha1="e7defc3d33db632c4035ae069f2f2332c58afaf5"/>
+		<rom name="mmx.20m" size="4194304" crc="583a9687" sha1="1d0b08b1e88509245db3c2090f0201938fd750b4"/>
+		<rom name="mmx.01" size="131072" crc="c57e8171" sha1="dedb92af1910d38727f816e6f507d25148f31b74"/>
+		<rom name="mmx.11m" size="4194304" crc="4180b39f" sha1="cabb1c358eae1bb6cfed07f5b92e4acd38650667"/>
+		<rom name="mmx.12m" size="4194304" crc="95e22a59" sha1="b3431d170c0a1a0d826ad0af21300b9180e3f114"/>
+		<rom name="mmatrix.key" size="20" crc="8ed66bc4" sha1="324d7bf9d95220ecab140b1385eba7087f1a9669"/>
+	</game>
+	<game name="mmatrixa" cloneof="mmatrix" romof="mmatrix">
+		<description>Mars Matrix: Hyper Solid Shooting (Asia 000412)</description>
+		<year>2000</year>
+		<manufacturer>Takumi (Capcom license)</manufacturer>
+		<rom name="mmxa.03" size="524288" crc="1d670ed7" sha1="10d1ae8f9586c658f73b2b27344c3c868fa2cb89"/>
+		<rom name="mmxa.04" size="524288" crc="43be66d2" sha1="e5b772c15320c7f8804d6fc6f8f2edc53012fce2"/>
+		<rom name="mmxa.05" size="524288" crc="9bfe3082" sha1="6119dee8e84e80243659ce43e90675a7a4409615"/>
+		<rom name="mmx.13m" merge="mmx.13m" size="4194304" crc="04748718" sha1="d2e84d9dcc779c08469d815ccd709f30705954b8"/>
+		<rom name="mmx.15m" merge="mmx.15m" size="4194304" crc="38074f44" sha1="2002c4862c156b314bc4f3372b713c48e0667ec3"/>
+		<rom name="mmx.17m" merge="mmx.17m" size="4194304" crc="e4635e35" sha1="48ef7a82df83b981ddd6138c241ca129ab770e8e"/>
+		<rom name="mmx.19m" merge="mmx.19m" size="4194304" crc="4400a3f2" sha1="d0aa805ccbb153896e5983da1c398d1df4f40371"/>
+		<rom name="mmx.14m" merge="mmx.14m" size="4194304" crc="d52bf491" sha1="2398895cfdcf86fc485472e33df2cc446539e977"/>
+		<rom name="mmx.16m" merge="mmx.16m" size="4194304" crc="23f70780" sha1="691ee8964815b0ce54704e7feb59ca79b634f26d"/>
+		<rom name="mmx.18m" merge="mmx.18m" size="4194304" crc="2562c9d5" sha1="e7defc3d33db632c4035ae069f2f2332c58afaf5"/>
+		<rom name="mmx.20m" merge="mmx.20m" size="4194304" crc="583a9687" sha1="1d0b08b1e88509245db3c2090f0201938fd750b4"/>
+		<rom name="mmx.01" merge="mmx.01" size="131072" crc="c57e8171" sha1="dedb92af1910d38727f816e6f507d25148f31b74"/>
+		<rom name="mmx.11m" merge="mmx.11m" size="4194304" crc="4180b39f" sha1="cabb1c358eae1bb6cfed07f5b92e4acd38650667"/>
+		<rom name="mmx.12m" merge="mmx.12m" size="4194304" crc="95e22a59" sha1="b3431d170c0a1a0d826ad0af21300b9180e3f114"/>
+		<rom name="mmatrixa.key" size="20" crc="f6a944b4" sha1="f76aa23c0c19a1a220be9cf3c55a8617b3c3dce5"/>
+	</game>
+	<game name="mmatrixj" cloneof="mmatrix" romof="mmatrix">
+		<description>Mars Matrix: Hyper Solid Shooting (Japan 000412)</description>
+		<year>2000</year>
+		<manufacturer>Takumi (Capcom license)</manufacturer>
+		<rom name="mmxj.03" size="524288" crc="1d5de213" sha1="2d7ad9cb50540a14aa0ac564d4ab84a3779d595c"/>
+		<rom name="mmxj.04" size="524288" crc="d943a339" sha1="ae3d217b35f92fc727bda3b14f13f3658dab3dd8"/>
+		<rom name="mmxj.05" size="524288" crc="0c8b4abb" sha1="c136186b9f57d68c0b36f5a4273347f696a227c0"/>
+		<rom name="mmx.13m" merge="mmx.13m" size="4194304" crc="04748718" sha1="d2e84d9dcc779c08469d815ccd709f30705954b8"/>
+		<rom name="mmx.15m" merge="mmx.15m" size="4194304" crc="38074f44" sha1="2002c4862c156b314bc4f3372b713c48e0667ec3"/>
+		<rom name="mmx.17m" merge="mmx.17m" size="4194304" crc="e4635e35" sha1="48ef7a82df83b981ddd6138c241ca129ab770e8e"/>
+		<rom name="mmx.19m" merge="mmx.19m" size="4194304" crc="4400a3f2" sha1="d0aa805ccbb153896e5983da1c398d1df4f40371"/>
+		<rom name="mmx.14m" merge="mmx.14m" size="4194304" crc="d52bf491" sha1="2398895cfdcf86fc485472e33df2cc446539e977"/>
+		<rom name="mmx.16m" merge="mmx.16m" size="4194304" crc="23f70780" sha1="691ee8964815b0ce54704e7feb59ca79b634f26d"/>
+		<rom name="mmx.18m" merge="mmx.18m" size="4194304" crc="2562c9d5" sha1="e7defc3d33db632c4035ae069f2f2332c58afaf5"/>
+		<rom name="mmx.20m" merge="mmx.20m" size="4194304" crc="583a9687" sha1="1d0b08b1e88509245db3c2090f0201938fd750b4"/>
+		<rom name="mmx.01" merge="mmx.01" size="131072" crc="c57e8171" sha1="dedb92af1910d38727f816e6f507d25148f31b74"/>
+		<rom name="mmx.11m" merge="mmx.11m" size="4194304" crc="4180b39f" sha1="cabb1c358eae1bb6cfed07f5b92e4acd38650667"/>
+		<rom name="mmx.12m" merge="mmx.12m" size="4194304" crc="95e22a59" sha1="b3431d170c0a1a0d826ad0af21300b9180e3f114"/>
+		<rom name="mmatrixj.key" size="20" crc="3b50d889" sha1="fb749a5da0a799322ec131a15a017971e586c5fc"/>
+	</game>
 	<game name="msh">
 		<description>Marvel Super Heroes (Europe 951024)</description>
 		<year>1995</year>
