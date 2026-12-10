@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Online sets kept whole, with their score**: an online first-to set (FT3, FT5, FT10) is now one replay from its
+  first round to the last, instead of a file for each stretch of play, and its replay shows the set's score along the
+  top as online play does (names, FT5, the score as it stood at that moment). The Replays tab and the launcher's Tools
+  tab list it with the score it ended at ("FT5 5-3"). Casual play still keeps a file for each stretch of play, with its
+  score.
 - **Street Fighter Alpha 3 MAX** (by strygo, rc1): the PSP's Alpha 3 MAX as an arcade set, in Alpha 3's Version list,
   with Guile, Fei Long, Dee Jay, T. Hawk, Evil Ryu, Shin Akuma, Eagle, Maki, Yun and Ingrid. Show the launcher the
   `sfa3max.zip` its kit makes. It runs on the CPS+ with its larger program (two more windows of it), which the toolkit
