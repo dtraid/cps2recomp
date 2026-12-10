@@ -4,6 +4,12 @@
 
 - **Mars Matrix: the enemies' hit boxes**: the bodies of the enemies that hurt on touch as boxes, those a ship flies
   through as light blue dots, and the point of every enemy shot, on the Cheats page beside the ship's true hit box.
+- **Super Puzzle Fighter II X'** (by KScl, v1): the X' balance of Super Puzzle Fighter II Turbo HD Remix on the arcade
+  game. The launcher lists it as a mod of Super Puzzle Fighter II Turbo. It has new drop patterns for five characters,
+  other attack strengths for Chun-Li, Devilot and Akuma, and a diamond that always sends 80%. You can choose Devilot,
+  Akuma and Dan on the character select without a code. To make the set, apply the patch's IPS files to your own
+  `spf2t` set. Then show the launcher the zip. With this set, the port's rewrites of the attack, the pair's landing and
+  the character select follow the patch. Training mode, the attack readout and the cheats work in X'.
 - **Mars Matrix** (Takumi, 2000): a new game, the USA set `mmatrix` (and the Asian and Japanese ones). Free play,
   straight to the title, start at stage, invincibility and infinite ships, the Board page, and the shoot-'em-ups'
   training mode (with the ship's true hit box), score attack, caravan, boss rush, stage viewer and attract mode.
