@@ -141,12 +141,13 @@ namespace {
     // own: how the picture is shown and the sound. Off for both: the cheats (a fair match), and the rest (the
     // alternative modes, training, the viewers: kept apart from the save state, or not worked out for two machines
     // yet). Run-ahead is each player's own: its frames are put back, so only the picture this machine shows changes
-    // (Port::RunAhead); a game's own on the Input latency page (Super Turbo's One frame less) changes the game's memory, so is
-    // the host's. A mode marked for matches (kFeatureMatch: tag team) is the host's.
+    // (Port::RunAhead); so is One frame less (each game's src/early_picture.cpp), which changes only the values the game
+    // keeps for the video's registers, left out of the state compared (Game::pictureOnlyRam). Any other of a game's own on
+    // the Input latency page is the host's. A mode marked for matches (kFeatureMatch: tag team) is the host's.
     enum class Share { Host, Own, Off, Keep };
     Share Shared(const Feature &feature) {
         const std::string category = feature.category, name = feature.name;
-        if (name == "keyboard_only" || name == "run_ahead" || name == "early_frame" || name == "rewind" || name == "practice_point") return Share::Own; // (this machine's input devices; its picture)
+        if (name == "keyboard_only" || name == "run_ahead" || name == "early_frame" || name == "one_frame_less" || name == "rewind" || name == "practice_point") return Share::Own; // (this machine's input devices; its picture)
         if (name == "custom_colours") {
             return Share::Off; // (custom colours: each player's own library, which the other side has not)
         }

@@ -1815,7 +1815,19 @@ uint32_t Port::StateHash() const {
     const uint16_t sr = m.cpu.SR();
     add(&sr, sizeof(sr));
     add(&m.cpu.cycles, sizeof(m.cpu.cycles));
-    add(m.ram.data(), m.ram.size());
+    // (the work RAM only the picture uses left out: Game::pictureOnlyRam)
+    const auto &pictureOnly = TheGame().pictureOnlyRam;
+    size_t from = 0;
+    for (const auto &[first, last] : pictureOnly) {
+        const size_t a = first & 0xFFFF, b = (last & 0xFFFF) + 1;
+        if (a > from) {
+            add(m.ram.data() + from, a - from);
+        }
+        from = std::max(from, b);
+    }
+    if (from < m.ram.size()) {
+        add(m.ram.data() + from, m.ram.size() - from);
+    }
     add(m.videoRam.data(), m.videoRam.size());
     add(m.objectRam.data(), m.objectRam.size());
     if (net || opt.hashNoSound) {
@@ -1838,7 +1850,9 @@ uint32_t Port::StateHash() const {
         add(sound, sizeof(sound));
         add(&m.soundCpu.cycles, sizeof(m.soundCpu.cycles));
     }
-    add(m.cpsA, sizeof(m.cpsA));
+    if (!TheGame().pictureOnlyRegisters) { // (the CPS-A's: written only, and only for the picture: Game::pictureOnlyRegisters)
+        add(m.cpsA, sizeof(m.cpsA));
+    }
     add(m.cpsB, sizeof(m.cpsB));
     add(m.objectRegs, sizeof(m.objectRegs));
     if (!opt.hashNoPicture) {

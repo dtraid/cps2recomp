@@ -22,6 +22,8 @@
   in its settings memory (or, on the older CPS-1 boards, its DIP switch), so the game's test menu shows FREE PLAY and the
   title says FREE PLAY instead of counting credits. Free play chosen in the test menu turns the menu's Free play on too,
   and a coin mode chosen there turns it off. Sets whose board has no free play (some Japanese ones) keep the old way.
+- **One frame less is each player's own online** (and in match replays): one player can play with it on and the other
+  with it off. It changes only values the game keeps for the picture, which the two machines no longer compare.
 
 ## 2.5.0
 
