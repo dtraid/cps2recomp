@@ -1040,8 +1040,8 @@ void RegisterPortFeatures() {
                                   "The host sees its highest estimated ping to a guest. A guest sees the estimate to the farthest player through the host.",
                                   kFeatureEnhanced});
     TheGame().features.push_back({"online_stats", "Online", "Network stats",
-                                  "Online, small text at the top right: ping and jitter, each player's input delay and "
-                                  "run-ahead, and the last second's rollbacks.",
+                                  "Online, small text at the top right: ping and jitter, each player's input delay, "
+                                  "run-ahead and Early frame (and One frame less, in the games that have it), and the last second's rollbacks.",
                                   kFeatureEnhanced});
     TheGame().features.push_back({"online_link_rtt", "Online", "Show direct link RTT",
                                   "Show the measured round-trip time to each directly connected machine, labelled by player number. Guests see their link to the host.",
@@ -2224,6 +2224,28 @@ bool Port::Tick() {
         // (the other player not here yet: said on the screen, as the readout, over the board's black picture)
         std::string error;
         const int state = net->Waiting(*this, error);
+        if (state == 0 && net->Hosting() && !net->Crossed().empty() && !net->Found()) {
+            // (the invited player had invited this one to the same game at about the same moment: their match joined,
+            // this one let go, so that the two don't both wait for the other)
+            Netplay::Settings joining = opt.net;
+            joining.hosting = false;
+            joining.address = net->Crossed();
+            joining.invite.clear();
+            joining.from.clear();
+            joining.inviteName.clear();
+            joining.listed = false;
+            joining.arcade = false;
+            joining.renewCode.clear();
+            joining.renewSecret.clear();
+            opt.net = joining;
+            net.reset(); // (the socket closed, and the service's question about the code no longer asked)
+            if (!StartOnline(error)) {
+                fprintf(stderr, "online: %s\n", error.c_str());
+                quit = true;
+                SetHud({});
+            }
+            return false;
+        }
         if (state < 0) {
             if (!rejoin.empty()) {
                 // (joining again: the host may not be back yet; tried every few seconds until Esc)
@@ -2736,9 +2758,26 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
                 x += recomp::text::SmallTextWidth(lines[n].first.c_str(), 1) + gap;
             }
         }
+        // (the spectators watching, when there are any: at the top right, under the names)
+        bool spectatorsShown = false;
+        if (notices && !net->Watching() && !waiting && net->SpectatorCount() > 0) {
+            const int count = net->SpectatorCount();
+            const std::string text = std::to_string(count) + (count == 1 ? " SPECTATOR" : " SPECTATORS");
+            const float width = recomp::text::SmallTextWidth(text.c_str(), 1) - 1;
+            const float x = W - 3 - width, y = strip || !hidden ? fpsY : 1.0f;
+            canvas.Fill(x - 2, y, width + 4, 7, {20, 22, 30, onlineOpacity.panel});
+            canvas.SmallText(x, y + 1, 1, {255, 210, 80, onlineOpacity.ink}, text.c_str());
+            if (panels) {
+                panels->push_back({static_cast<int>(x) - 2, static_cast<int>(y), static_cast<int>(width) + 5, 7});
+            }
+            fpsY = std::max(fpsY, y + 8);
+            spectatorsShown = true;
+        }
         // The network readout (online_stats), at the top right under the score's strip, in the small letters: the ping and
-        // its jitter, each machine's players with its input delay and run-ahead, and the last second's rollbacks
+        // its jitter, each machine's players with its input delay, run-ahead and Early frame (and the game's One frame
+        // less), and the last second's rollbacks
         if (notices && FeatureOn("online_stats") && !net->Watching() && !waiting) {
+            const bool oneFrameLess = FindFeature("one_frame_less") != nullptr;
             std::vector<std::string> lines;
             lines.push_back("PING " + std::to_string(net->Ping()) + " MS  JITTER " + std::to_string(net->Jitter()) + " MS" +
                             (net->Relayed() ? "  RELAY" : ""));
@@ -2747,14 +2786,16 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
                 for (int person = 0; person < net->People(m); ++person) {
                     who += (person ? "+P" : "P") + std::to_string(net->Player(m, person) + 1);
                 }
-                const int ahead = net->AheadOf(m);
+                const int ahead = net->AheadOf(m), early = net->EarlyOf(m);
+                // (Early frame, each player's own; One frame less, a game's own: the host's for both, so the same on each line)
                 lines.push_back(who + (m == net->Local() ? " YOU" : "") + "  DELAY " + std::to_string(net->DelayOf(m)) + "  AHEAD " +
-                                (ahead < 0 ? std::string("?") : std::to_string(ahead)));
+                                (ahead < 0 ? std::string("?") : std::to_string(ahead)) + "  EARLY " +
+                                (early < 0 ? "?" : early ? "ON" : "OFF") + (oneFrameLess ? (FeatureOn("one_frame_less") ? "  1F LESS ON" : "  1F LESS OFF") : ""));
             }
             int count = 0, most = 0;
             net->Rollbacks(count, most);
             lines.push_back("ROLLBACK " + std::to_string(most) + "F  " + std::to_string(count) + "/S");
-            float y = strip || !hidden ? fpsY : 1.0f;
+            float y = strip || !hidden || spectatorsShown ? fpsY : 1.0f;
             for (const std::string &text : lines) {
                 const float width = recomp::text::SmallTextWidth(text.c_str(), 1) - 1;
                 const float x = W - 3 - width;
@@ -4769,6 +4810,16 @@ namespace {
         if (chosen > 0) settings.delay = chosen - 1;
         if (options.netDelayOverride >= 0) settings.delay = options.netDelayOverride;
         settings.runAhead = ahead; // (said to the others, for their network readout)
+        settings.earlyFrame = FeatureOn("early_frame"); // (... and Early frame)
+        settings.widescreen = FeatureSetting("widescreen"); // (the match is widescreen only when every machine has it on)
+        // (the match's set, for an invitation to say: the Set format's choice, "Casual", "FT3"...)
+        settings.set.clear();
+        if (battle::OnlineSets()) {
+            if (const Feature *feature = FindFeature("online_first_to")) {
+                const int chosen = FeatureSetting("online_first_to");
+                if (chosen >= 0 && chosen < static_cast<int>(feature->choices.size())) settings.set = feature->choices[static_cast<size_t>(chosen)];
+            }
+        }
         if (hosting && FeatureOn("online_unlisted")) settings.listed = false;
     }
 }
@@ -5650,6 +5701,10 @@ void Port::Matched() {
     onlineChanged = false;
     net->BeginSet();
     chatHintUntil = tick + kChatTicks;
+    // (widescreen turned off for the match: said, so that the 4:3 picture is not taken for a fault)
+    if (net->WidescreenOff()) {
+        AddChat(recomp::Tr("Widescreen is off for this match: it is on only when every player has it on."), tick + kChatTicks, false);
+    }
     // (the host's player, playing while it waited, is in already; the joining side is told so in the welcome)
     cameIn = net->Watching() || (net->Arcade() && cameIn);
     otherIn = net->Watching() || (!net->Hosting() && net->HostIn());
