@@ -321,7 +321,8 @@ struct NetplayTest {
                     const int ahead = reader.U8();
                     Require((ahead == 255 ? -1 : ahead) == host.AheadOf(machine), "serialized machine run-ahead differs");
                     const int early = reader.U8();
-                    Require((early == 255 ? -1 : early) == host.EarlyOf(machine), "serialized machine Early frame differs");
+                    Require((early == 255 ? -1 : early & 1) == host.EarlyOf(machine), "serialized machine Early frame differs");
+                    Require((early == 255 ? -1 : (early >> 1) & 1) == host.OneLessOf(machine), "serialized machine One frame less differs");
                 }
                 Require(reader.ok && reader.at == reader.end, "malformed start roster");
             }

@@ -156,8 +156,9 @@ public:
                                         // 28: Straight to the title from the board's reset run at once on each
                                         // machine, the match begun at the title: Port::OnlineSkipIntro;
                                         // 29: the set's score in the welcome with the game's own rounds won;
-                                        // 30: each machine's early frame and widescreen in the hello, its early
-                                        // frame in the start; the host's spectators counted in its controls)
+                                        // 30: each machine's Early frame, One frame less and widescreen in the
+                                        // hello, its Early frame and One frame less in the start; the host's
+                                        // spectators counted in its controls)
     static constexpr int kMostSeats = 2;    // players at one machine
     static constexpr int kMostMachines = 4; // machines in a match: the host's, and up to three joining
     static constexpr int kMostAhead = 8;    // frames run on guessed controls at most
@@ -190,6 +191,7 @@ public:
         int delay = kDefaultDelay;
         int runAhead = 0; // (this machine's run-ahead, as the others' network readout shows it: its own)
         bool earlyFrame = false; // (... and its Early frame)
+        bool oneFrameLess = false; // (... and its One frame less, in the games that have it)
         int widescreen = 0;      // (this machine's widescreen setting, 0 off: the match is widescreen only when all have it on)
         std::string set;         // (hosting: the match's set, as the Set format's choice says it, "Casual", "FT3"...: for an invitation)
         std::string service = Service(); // (--net-service URL; "off": none, the host's address only)
@@ -284,6 +286,10 @@ public:
     // ... and whether it has Early frame on, as it said as the match began (-1: not known)
     int EarlyOf(int machine) const {
         return machine >= 0 && machine < kMostMachines ? earlies[machine] : -1;
+    }
+    // ... and its One frame less (each player's own: port/netplay.cpp's Shared), -1: not known
+    int OneLessOf(int machine) const {
+        return machine >= 0 && machine < kMostMachines ? lesses[machine] : -1;
     }
     // The spectators watching the match: the host's own count, or as the host last said it
     int SpectatorCount() const {
@@ -557,6 +563,7 @@ private:
     std::array<int, kMostMachines> delays{}; // (each machine's input delay: DelayOf)
     std::array<int, kMostMachines> aheads{}; // (each machine's run-ahead: AheadOf)
     std::array<int, kMostMachines> earlies{}; // (... and its Early frame: EarlyOf)
+    std::array<int, kMostMachines> lesses{};  // (... and its One frame less: OneLessOf)
     int spectatorsSaid = 0;     // (joining: the host's spectators, as its controls last said: SpectatorCount)
     bool widescreenOff = false; // (hosting: widescreen off for the match, a joining machine having it off: WidescreenOff)
     uint64_t rollbackSecond = 0;              // (Rollbacks: the second counted, its rollbacks and their most frames,
@@ -580,6 +587,7 @@ private:
         int delay = kDefaultDelay; // (its input delay, as its hello said)
         int runAhead = -1;         // (... and its run-ahead)
         int early = -1;            // (... and its Early frame)
+        int oneLess = -1;          // (... and its One frame less)
         uint64_t lastHeard = 0, greeted = 0;
         uint32_t chunksHad = 0;  // (hosting: the pieces of the state it has)
         int setTarget = 0;

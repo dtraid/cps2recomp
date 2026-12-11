@@ -745,6 +745,7 @@ void Netplay::StartAt(int frames) {
     delays.fill(delay);
     aheads.fill(-1);
     earlies.fill(-1);
+    lesses.fill(-1);
     upTo.fill(static_cast<uint64_t>(delay));
     for (auto &stream : events) stream.clear();
     eventFrom = UINT64_MAX;
@@ -758,6 +759,7 @@ void Netplay::Delays() {
     delays[local] = delay;
     aheads[local] = settings.watching ? -1 : std::clamp(settings.runAhead, 0, 255);
     earlies[local] = settings.watching ? -1 : settings.earlyFrame ? 1 : 0;
+    lesses[local] = settings.watching ? -1 : settings.oneFrameLess ? 1 : 0;
     for (int machine = 0; machine < kMostMachines; machine++) {
         delays[machine] = std::clamp(delays[machine], 0, kMostAhead);
         upTo[machine] = static_cast<uint64_t>(delays[machine]);
@@ -876,7 +878,8 @@ std::vector<uint8_t> Netplay::Start(int machine) const {
         start.Text(roster[m].name);
         start.U8(static_cast<uint8_t>(delays[m])); // (its input delay)
         start.U8(static_cast<uint8_t>(aheads[m] < 0 ? 255 : aheads[m])); // (its run-ahead; 255: not known)
-        start.U8(static_cast<uint8_t>(earlies[m] < 0 ? 255 : earlies[m])); // (its Early frame; 255: not known)
+        // (its Early frame, 1, and One frame less, 2; 255: not known)
+        start.U8(static_cast<uint8_t>(earlies[m] < 0 ? 255 : earlies[m] | (lesses[m] > 0 ? 2 : 0)));
     }
     return start.out;
 }
@@ -961,9 +964,9 @@ void Netplay::Hello() {
         hello.U32(ticket);
         hello.U8(static_cast<uint8_t>(std::clamp(settings.delay, 0, kMostAhead))); // (this machine's input delay: its own)
         hello.U8(static_cast<uint8_t>(std::clamp(settings.runAhead, 0, 254)));      // (... and its run-ahead)
-        // (... and its flags: 1, Early frame on, for the others' network readout; 2, widescreen on: the match is
-        // widescreen only when every machine has it on)
-        hello.U8(static_cast<uint8_t>((settings.earlyFrame ? 1 : 0) | (settings.widescreen ? 2 : 0)));
+        // (... and its flags: 1, Early frame on, and 4, One frame less on, for the others' network readout; 2,
+        // widescreen on: the match is widescreen only when every machine has it on)
+        hello.U8(static_cast<uint8_t>((settings.earlyFrame ? 1 : 0) | (settings.widescreen ? 2 : 0) | (settings.oneFrameLess ? 4 : 0)));
     }
     greeting = hello.out;
 }
@@ -1601,7 +1604,7 @@ int Netplay::Waiting(Port &port, std::string &error) {
                 const uint32_t theirTicket = in.U32();
                 const int theirDelay = std::clamp<int>(in.U8(), 0, kMostAhead);
                 const int theirRunAhead = in.U8();
-                const int theirFlags = in.U8(); // (1: Early frame; 2: widescreen)
+                const int theirFlags = in.U8(); // (1: Early frame; 2: widescreen; 4: One frame less)
                 // (in a match of two, one at each machine, whatever the other machine's People at this machine says)
                 const int bringing = needed > 2 ? theirPeople : 1;
                 std::string why;
@@ -1671,6 +1674,7 @@ int Netplay::Waiting(Port &port, std::string &error) {
                 link->delay = theirDelay;
                 link->runAhead = theirRunAhead;
                 link->early = theirFlags & 1;
+                link->oneLess = (theirFlags >> 2) & 1;
                 if (link->chunksHad == 0) {
                     SendTo(link->address, greeting);
                     link->greeted = now;
@@ -1724,6 +1728,7 @@ int Netplay::Waiting(Port &port, std::string &error) {
                 delays[link.machine] = link.delay;
                 aheads[link.machine] = link.runAhead;
                 earlies[link.machine] = link.early;
+                lesses[link.machine] = link.oneLess;
             }
             Delays();
             for (Link &link : links) {
@@ -1889,8 +1894,9 @@ int Netplay::Waiting(Port &port, std::string &error) {
                 std::array<int, kMostMachines> theirDelays{};
                 std::array<int, kMostMachines> theirAheads{};
                 theirAheads.fill(-1);
-                std::array<int, kMostMachines> theirEarlies{};
+                std::array<int, kMostMachines> theirEarlies{}, theirLesses{};
                 theirEarlies.fill(-1);
+                theirLesses.fill(-1);
                 bool taken[Machine::kMaxPlayers] = {};
                 bool sense = count >= 2 && count <= kMostMachines && which >= 1 && which < count;
                 for (int m = 0; sense && m < count; m++) {
@@ -1910,7 +1916,8 @@ int Netplay::Waiting(Port &port, std::string &error) {
                     const int ahead = in.U8();
                     theirAheads[m] = ahead == 255 ? -1 : ahead;
                     const int early = in.U8();
-                    theirEarlies[m] = early == 255 ? -1 : early;
+                    theirEarlies[m] = early == 255 ? -1 : early & 1;
+                    theirLesses[m] = early == 255 ? -1 : (early >> 1) & 1;
                 }
                 if (!sense || !in.ok || std::count(std::begin(taken), std::end(taken), true) != needed) {
                     error = "The host's start did not make sense.";
@@ -1922,6 +1929,7 @@ int Netplay::Waiting(Port &port, std::string &error) {
                 delays = theirDelays;
                 aheads = theirAheads;
                 earlies = theirEarlies;
+                lesses = theirLesses;
                 Delays();
                 code.clear();
                 links[0].lastHeard = now;

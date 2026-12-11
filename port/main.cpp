@@ -2800,11 +2800,11 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
                 for (int person = 0; person < net->People(m); ++person) {
                     who += (person ? "+P" : "P") + std::to_string(net->Player(m, person) + 1);
                 }
-                const int ahead = net->AheadOf(m), early = net->EarlyOf(m);
-                // (Early frame, each player's own; One frame less, a game's own: the host's for both, so the same on each line)
+                const int ahead = net->AheadOf(m), early = net->EarlyOf(m), less = net->OneLessOf(m);
+                // (Early frame and One frame less, each player's own; One frame less only in the games that have it)
                 lines.push_back(who + (m == net->Local() ? " YOU" : "") + "  DELAY " + std::to_string(net->DelayOf(m)) + "  AHEAD " +
                                 (ahead < 0 ? std::string("?") : std::to_string(ahead)) + "  EARLY " +
-                                (early < 0 ? "?" : early ? "ON" : "OFF") + (oneFrameLess ? (FeatureOn("one_frame_less") ? "  1F LESS ON" : "  1F LESS OFF") : ""));
+                                (early < 0 ? "?" : early ? "ON" : "OFF") + (oneFrameLess ? std::string("  1F LESS ") + (less < 0 ? "?" : less ? "ON" : "OFF") : std::string()));
             }
             int count = 0, most = 0;
             net->Rollbacks(count, most);
@@ -4825,6 +4825,7 @@ namespace {
         if (options.netDelayOverride >= 0) settings.delay = options.netDelayOverride;
         settings.runAhead = ahead; // (said to the others, for their network readout)
         settings.earlyFrame = FeatureOn("early_frame"); // (... and Early frame)
+        settings.oneFrameLess = FeatureOn("one_frame_less"); // (... and One frame less, in the games that have it)
         settings.widescreen = FeatureSetting("widescreen"); // (the match is widescreen only when every machine has it on)
         // (the match's set, for an invitation to say: the Set format's choice, "Casual", "FT3"...)
         settings.set.clear();
