@@ -134,7 +134,8 @@ constexpr uint32_t kHitStop = 0x4F;    // byte: frames the player stands frozen 
 constexpr uint32_t kComboTaken = 0x57; // byte: hits of the combo the other player is landing (named in the FBNeo
                                        // training script for this set; counted up through hits here)
 constexpr uint32_t kCharacter = 0xA2;  // byte: who the player is (kCharacterNames); the fight's tables are by it (01CE2A)
-constexpr uint32_t kSpecialGauge = 0xBE; // word: the super combo gauge, 0x90 a level (FBNeo's script; it grows with hits here)
+constexpr uint32_t kSpecialGauge = 0xBE; // word: the super combo gauge, 0x30 a level, 0x90 full (FBNeo's script; a fight's own play reaches 0x90, no more)
+constexpr uint16_t kSpecialGaugeFull = 0x90; // three levels of 0x30, the most the game's own play reaches (the MAME cheat collection's "Infinite Power": FF84BF = 90, player 2 FF88BF)
 constexpr uint32_t kComputer = 0xC5;   // byte: 1 while the game plays this player (the fight step goes to the computer's
                                        // routine for it, 01CE68; found 1 for the opponent in a one-player game, 0 in a two-player one)
 constexpr uint32_t kColourChoice = 0xC8; // byte: which set of colours: 0 a punch chose the character, 1 a kick (01920A)

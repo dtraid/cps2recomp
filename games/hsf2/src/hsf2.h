@@ -161,6 +161,7 @@ constexpr uint32_t kGuarded = 0x49; // byte: set when the hit landing on the pla
 constexpr uint32_t kInAir = 0x181;  // byte: not zero while in the air
 constexpr uint32_t kAttacking = 0x18B; // byte: 1 while an attack is out
 constexpr uint32_t kSuperGauge = 0x2B4; // byte: the super combo gauge (FBNeo's script: FF85F0)
+constexpr uint8_t kSuperGaugeFull = 0x30; // (Super Turbo's MAME cheat "Infinite Super" is FF8702 = 30, this byte in its record; only its fighters have a gauge)
 constexpr uint32_t kSide = 0x301;    // byte: 0 player 1, 1 player 2 (Super Turbo's +381)
 constexpr uint32_t kPerson = 0x328;  // byte: 1 for a person, 0 the computer (Super Turbo's +38E)
 // The character's version (the PL TYPE choice: 00C8E4 takes it from the table at 00C902 by the cursor, +90), each a
