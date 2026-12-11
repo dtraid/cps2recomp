@@ -1038,6 +1038,8 @@ inline constexpr recomp::i18n::Entry kSpanish[] = {
     {"Stops the speedrun timer with its time kept on the picture.", "Para el cronómetro de speedrun y conserva el tiempo en la imagen."},
     {"Reset timer", "Reiniciar cronómetro"},
     {"Stops the speedrun timer and sets it back to 0:00.00. Also Shift+F4.", "Para el cronómetro de speedrun y lo vuelve a 0:00.00. También Shift+F4."},
+    {"Zoom shortcuts", "Atajos de zoom"},
+    {"Hold the left stick's click with a shoulder (or the right stick's click) on a gamepad, or Left Shift with Q, E or W on the keyboard, to zoom the camera, and move it with the d-pad, stick or arrows. Off: those shortcuts do nothing, and the shoulders, d-pad and stick always go to the game while the left stick's click is held (the Zoom row above still works).", "Mantén el clic del stick izquierdo con un botón superior (o el clic del stick derecho) en un mando, o Shift izquierdo con Q, E o W en el teclado, para hacer zoom con la cámara, y muévela con la cruceta, el stick o las flechas. No: esos atajos no hacen nada, y los botones superiores, la cruceta y el stick siempre van al juego mientras mantienes el clic del stick izquierdo (la fila Zoom de arriba sigue funcionando)."},
 };
 
 } // namespace port
