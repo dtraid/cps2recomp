@@ -59,6 +59,8 @@ launcher reads ROM sets kept as .rar and in folders inside the chosen one. **Onl
   Akuma and Dan on the character select without a code. To make the set, apply the patch's IPS files to your own
   `spf2t` set. Then show the launcher the zip. With this set, the port's rewrites of the attack, the pair's landing and
   the character select follow the patch. Training mode, the attack readout and the cheats work in X'.
+- **Free play with a new settings memory**: a blank (0xFF) coin setting is no longer taken as the one to go back to when
+  free play is switched off. It showed with sets whose default settings are free play, like X'.
 - **Mars Matrix** (Takumi, 2000): a new game, the USA set `mmatrix` (and the Asian and Japanese ones). Free play,
   straight to the title, start at stage, invincibility and infinite ships, the Board page, and the shoot-'em-ups'
   training mode (with the ship's true hit box), score attack, caravan, boss rush, stage viewer and attract mode.
