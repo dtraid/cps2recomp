@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Shaders beside a Windows build**: `make GAME=<id>` puts `librashader.dll` and `shaders/` beside the game when they
+  are missing, from `tools/librashader.sh`'s folder or another game's build (`tools/shaders_beside.sh`).
 - **Online: invitations made at the same moment connect** (asked on Discord): two players who press Invite on each
   other at about the same time used to both host and each wait for the other. Now the second one's game joins the
   first one's match, and Invite on someone who has already invited you joins theirs.
