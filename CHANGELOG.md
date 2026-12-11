@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Online: invitations made at the same moment connect** (asked on Discord): two players who press Invite on each
+  other at about the same time used to both host and each wait for the other. Now the second one's game joins the
+  first one's match, and Invite on someone who has already invited you joins theirs.
+- **Online: an invitation says Casual or first-to**: "Ann invites you to a first-to-3 set of Super Turbo".
+- **Online: the network stats show each player's Early frame**, and One frame less in the games that have it.
+- **Online: the spectators are counted** at the top right for the players while anyone watches.
+- **Online: widescreen only when both players have it on**; otherwise the match is 4:3, and the chat says why.
+  **Online, both players need this version.**
+
 - **The ranking is kept** (Game page, Keep the ranking: on in Enhanced, off in Pure): every game's high score table,
   which the board makes anew at each power on, is now kept from one play to the next (`scores.bin` in the game's saves
   folder) and shows in the attract and the name entry as you left it. A score made with a cheat on, in a training
