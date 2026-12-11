@@ -995,7 +995,8 @@ void RegisterPortFeatures() {
                                   kFeatureMenuChoices,
                                   {"Off", "CRT Geom", "CRT Lottes", "CRT Royale", "CRT Guest", "CRT Light", "Scanlines: light",
                                    "Scanlines: strong", "Scanlines: OSSC", "Scanlines: dark", "xBRZ", "ScaleFX", "Your own"}});
-    // (zoom: the camera, port/zoom.h, from the menu as well as the zoom's buttons; for this run only, as they are)
+    // (zoom: the camera, port/zoom.h, from the menu as well as the zoom's buttons; for this run only, as they are.
+    // zoom_shortcuts: whether the gamepad/keyboard zoom chords work; kept in settings.ini, off in Pure)
     if (Zoom::Possible()) {
         TheGame().features.push_back({"zoom", "Display", "Zoom",
                                       "The picture shown larger about a fighter, following it: player 1's or player 2's (1.5x; the "
@@ -1005,6 +1006,13 @@ void RegisterPortFeatures() {
                                       "stick's click held with a shoulder (with the right stick's: both), Left Shift with Q, E or "
                                       "W, or a touch screen's Zoom button (both).",
                                       kFeatureSession, {"Off", "Player 1", "Player 2", "Both fighters", "By distance"}});
+        TheGame().features.push_back({"zoom_shortcuts", "Display", "Zoom shortcuts",
+                                      "Hold the left stick's click with a shoulder (or the right stick's click) on a gamepad, "
+                                      "or Left Shift with Q, E or W on the keyboard, to zoom the camera, and move it with the "
+                                      "d-pad, stick or arrows. Off: those shortcuts do nothing, and the shoulders, d-pad and "
+                                      "stick always go to the game while the left stick's click is held (the Zoom row above "
+                                      "still works).",
+                                      kFeatureEnhanced});
     }
     TheGame().features.push_back({"overlay_opacity", "Display", "Overlay opacity",
                                   "How solid the port's overlays are: online names and stats, training readouts, the "
